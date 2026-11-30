@@ -191,7 +191,8 @@ class MinHeap:
 
         min = (self._a[0][0], self._a[0][2])
         self._a[0] = self._a[-1]
-        self._a = self._a[:-1]
+        #self._a = self._a[:-1]
+        self._a.pop()
 
         size = len(self._a)
         current_index = 0
