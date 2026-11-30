@@ -47,7 +47,7 @@ def build_index(records, key):
     """
 
     indexed = {}
-    duplicates = []
+    duplicates = {}
 
     for record in records:
         #print(f"RECORD: {record[0]}")
@@ -55,9 +55,9 @@ def build_index(records, key):
             indexed[record[key]] = record
         else:
             if record[key] not in duplicates:
-                duplicates.append(record[key])
+                duplicates[record[key]] = None
 
-    return indexed, duplicates
+    return indexed, list(duplicates)
 
     #raise NotImplementedError("Part 1: build_index")
 
