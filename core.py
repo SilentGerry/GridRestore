@@ -651,10 +651,22 @@ def tour_heuristic(start, stops, dist):
     route = [start]
     curr_stop = start
     size = len(stops)
+    not_visited = set(stops)
 
-    for i in range(size):
-        sorted_neighbors = merge_sort([x for x in dist[curr_stop].items() if x[0] not in route and x[0] in stops], key=lambda item: item[1])
-        route.append(sorted_neighbors[0][0])
+    while len(not_visited) > 0:
+        closest_stop = None
+        closest_cost = float("inf")
+
+        for stop in not_visited:
+            cost = dist[curr_stop][stop]
+
+            if cost < closest_cost:
+                closest_stop = stop
+                closest_cost = cost
+
+        route.append(closest_stop)
+        not_visited.remove(closest_stop)
+        curr_stop = closest_stop
 
     shortest_route = route
     shortest_cost = tour_cost(route, dist)
@@ -662,8 +674,8 @@ def tour_heuristic(start, stops, dist):
 
     while better:
         better = False
-        for start in range(1,size - 1):
-            for end in range(start + 1, size - 1):
+        for start in range(1,size):
+            for end in range(start + 1, size + 1):
                 candidate_route = shortest_route[:start] + shortest_route[start:end + 1][::-1] + shortest_route[end + 1:]
                 candidate_cost = tour_cost(candidate_route, dist)
                 if candidate_cost < shortest_cost:
